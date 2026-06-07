@@ -1,0 +1,23 @@
+import { Component, OnInit, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { NavBar } from "./_components/nav-bar/nav-bar";
+import { BaseUi } from "./_components/base-ui/base-ui";
+import { CertificadoService } from './_services/certificado.service';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, NavBar, BaseUi],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App implements OnInit{
+
+  constructor(private certificadoService: CertificadoService){
+
+  }
+  ngOnInit(): void {
+    const certificados = localStorage.getItem("certificados");
+    this.certificadoService.certificados = certificados ? JSON.parse(certificados) : [];
+  }
+
+}

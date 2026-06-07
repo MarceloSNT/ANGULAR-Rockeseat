@@ -1,0 +1,22 @@
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-logo" routerLink="/">
+      <img src="navbar/logo.svg" alt="Logo navbar">
+    </a>
+    <div class="collapse navbar-collapse justify-content-end">
+      <ul class="navbar-nav">
+        <li class="nav-item d-flex align-items-center">
+          <i class="ph ph-medal" [ngClass]="{'active' : rlaListaCertificado.isActive}"></i>
+          <a class="nav-link" routerLink="/" #rlaListaCertificado="routerLinkActive"
+            [routerLinkActiveOptions]="{exact: true}" routerLinkActive="active">Lista
+            de Certificados</a>
+        </li>
+        <li class="nav-item d-flex align-items-center ms-3">
+          <i class="ph ph-circles-three-plus" [ngClass]="{'active' : rlaGerarCertificado.isActive}"></i>
+          <a class="nav-link" #rlaGerarCertificado="routerLinkActive" routerLink="/certificado/novo"
+            [routerLinkActiveOptions]="{exact: true}" routerLinkActive="active">Gerar Certificado</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
